@@ -4,7 +4,6 @@ import { autenticar } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
-// Todas as rotas de pets exigem JWT
 router.use(autenticar);
 
 router.get("/", petController.listar);

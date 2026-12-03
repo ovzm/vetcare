@@ -1,7 +1,3 @@
-// Regras de negócio da autenticação.
-// 1) O Firebase valida e-mail/senha (autenticação externa).
-// 2) O usuário é salvo/atualizado no nosso banco via Prisma.
-// 3) A API devolve um JWT próprio, usado nas demais rotas.
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -12,7 +8,6 @@ import prisma from "../config/prisma.js";
 import AppError from "../utils/AppError.js";
 import { gerarToken, JWT_EXPIRES_IN } from "../utils/jwt.js";
 
-// Traduz os códigos de erro do Firebase para respostas HTTP.
 function erroFirebase(error) {
   const mapa = {
     "auth/email-already-in-use": ["E-mail já cadastrado", 409],
@@ -80,7 +75,6 @@ export async function login({ email, senha }) {
 
   const { uid, displayName } = credencial.user;
 
-  // Se o usuário foi criado direto no console do Firebase, cria ele no banco agora.
   const usuario = await prisma.usuario.upsert({
     where: { id: uid },
     update: {},

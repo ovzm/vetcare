@@ -1,5 +1,3 @@
-// Regras de negócio e acesso ao banco (Prisma) para Consultas.
-// O usuário que registra a consulta vem do JWT (req.usuario.id).
 import prisma from "../config/prisma.js";
 import AppError from "../utils/AppError.js";
 import {
@@ -34,8 +32,6 @@ async function validar(dados = {}, parcial = false) {
   return limpar(r, parcial);
 }
 
-// Filtros: ?petId=1  ?status=AGENDADA  ?data=2026-12-01 (consultas do dia)
-// Paginação: ?pagina=1&limite=20
 export async function listar(query = {}) {
   const { petId, status, data } = query;
   const where = {};

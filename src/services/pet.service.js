@@ -1,4 +1,3 @@
-// Regras de negócio e acesso ao banco (Prisma) para Pets.
 import prisma from "../config/prisma.js";
 import AppError from "../utils/AppError.js";
 import {
@@ -38,7 +37,6 @@ async function validar(dados = {}, parcial = false) {
   return limpar(r, parcial);
 }
 
-// Filtros: ?busca= ?especie= ?tutorId=  Paginação: ?pagina=1&limite=20
 export async function listar(query = {}) {
   const { busca, especie, tutorId } = query;
   const where = {};
@@ -61,7 +59,6 @@ export async function buscarPorId(id) {
   return pet;
 }
 
-// Histórico de consultas do pet (mais recentes primeiro)
 export async function listarConsultas(id) {
   await buscarPorId(id);
   return prisma.consulta.findMany({

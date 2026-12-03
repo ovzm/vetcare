@@ -7,7 +7,6 @@ const server = app.listen(PORT, () => {
   console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
 });
 
-// Encerra a conexão com o banco ao desligar o servidor
 async function desligar() {
   await prisma.$disconnect();
   server.close(() => process.exit(0));

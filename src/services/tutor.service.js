@@ -1,4 +1,3 @@
-// Regras de negócio e acesso ao banco (Prisma) para Tutores.
 import prisma from "../config/prisma.js";
 import AppError from "../utils/AppError.js";
 import { parseId, textoObrigatorio, textoOpcional, limpar, deveValidar } from "../utils/validacao.js";
@@ -23,7 +22,6 @@ function validar(dados = {}, parcial = false) {
   return limpar(r, parcial);
 }
 
-// Filtros: ?busca=joao  Paginação: ?pagina=1&limite=20
 export async function listar(query = {}) {
   const { busca } = query;
   return paginar(prisma, "tutor", {

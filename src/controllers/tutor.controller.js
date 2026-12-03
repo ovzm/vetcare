@@ -1,4 +1,3 @@
-// Controller de Tutores: recebe req/res, chama o service e devolve a resposta.
 import * as tutorService from "../services/tutor.service.js";
 
 export async function listar(req, res, next) {
@@ -17,7 +16,6 @@ export async function buscarPorId(req, res, next) {
   }
 }
 
-// GET /tutores/:id/pets
 export async function listarPets(req, res, next) {
   try {
     res.json(await tutorService.listarPets(req.params.id));
@@ -35,7 +33,6 @@ export async function criar(req, res, next) {
   }
 }
 
-// PUT: substitui o registro (campos obrigatórios precisam vir)
 export async function atualizar(req, res, next) {
   try {
     res.json(await tutorService.atualizar(req.params.id, req.body));
@@ -44,7 +41,6 @@ export async function atualizar(req, res, next) {
   }
 }
 
-// PATCH: atualiza só os campos enviados
 export async function atualizarParcial(req, res, next) {
   try {
     res.json(await tutorService.atualizar(req.params.id, req.body, true));

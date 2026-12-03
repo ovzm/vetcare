@@ -1,6 +1,3 @@
-// Middleware que protege as rotas: exige o header
-//   Authorization: Bearer <token>
-// e coloca os dados do usuário em req.usuario.
 import { verificarToken } from "../utils/jwt.js";
 
 export async function autenticar(req, res, next) {

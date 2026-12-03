@@ -1,12 +1,9 @@
 import AppError from "../utils/AppError.js";
 
-// Rota não encontrada.
 export function naoEncontrado(req, res) {
   res.status(404).json({ erro: `Rota ${req.method} ${req.originalUrl} não encontrada` });
 }
 
-// Tratamento central de erros (AppError, erros do Prisma e erros genéricos).
-// eslint-disable-next-line no-unused-vars
 export function tratarErros(err, req, res, next) {
   if (err instanceof AppError) {
     return res.status(err.status).json({ erro: err.message });

@@ -1,4 +1,3 @@
-// Controller: recebe a requisição HTTP, chama o service e devolve a resposta.
 import * as authService from "../services/auth.service.js";
 
 export async function registrar(req, res, next) {

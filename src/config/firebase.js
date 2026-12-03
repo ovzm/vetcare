@@ -1,6 +1,3 @@
-// Configuração do Firebase (autenticação externa).
-// Os valores ficam no .env e vêm do console do Firebase:
-// Configurações do projeto > Geral > Seus apps > App da Web.
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 

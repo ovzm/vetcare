@@ -1,4 +1,3 @@
-// Junta todas as rotas da API.
 import { Router } from "express";
 import { version } from "../utils/versao.js";
 import authRoutes from "./auth.routes.js";

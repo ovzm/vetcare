@@ -1,4 +1,3 @@
-// Controller de Consultas: recebe req/res, chama o service e devolve a resposta.
 import * as consultaService from "../services/consulta.service.js";
 
 export async function listar(req, res, next) {
@@ -26,7 +25,6 @@ export async function criar(req, res, next) {
   }
 }
 
-// PUT: substitui o registro (campos obrigatórios precisam vir)
 export async function atualizar(req, res, next) {
   try {
     res.json(await consultaService.atualizar(req.params.id, req.body));
@@ -35,7 +33,6 @@ export async function atualizar(req, res, next) {
   }
 }
 
-// PATCH: atualiza só os campos enviados
 export async function atualizarParcial(req, res, next) {
   try {
     res.json(await consultaService.atualizar(req.params.id, req.body, true));

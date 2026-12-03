@@ -9,13 +9,12 @@ import { naoEncontrado, tratarErros } from "./middlewares/error.middleware.js";
 
 const app = express();
 
-app.disable("x-powered-by"); // o header é definido pelo versaoMiddleware
+app.disable("x-powered-by");
 app.use(cors({ origin: true, credentials: true }));
 app.use(morgan("dev"));
 app.use(express.json());
-app.use(versaoMiddleware); // X-API-Version em todas as respostas
+app.use(versaoMiddleware);
 
-// Health check público (útil para deploy: Render, Railway etc.)
 app.get("/health", async (req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -25,8 +24,6 @@ app.get("/health", async (req, res) => {
   }
 });
 
-// Todas as rotas /api exigem a API Key (header "ApiKey").
-// As rotas de dados exigem também o JWT (ver cada arquivo de rotas).
 app.use("/api", exigirApiKey, routes);
 
 app.use(naoEncontrado);

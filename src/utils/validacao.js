@@ -1,4 +1,3 @@
-// Funções de validação reutilizadas pelos services.
 import AppError from "./AppError.js";
 
 export function parseId(valor, campo = "id") {
@@ -46,7 +45,6 @@ export function dataValida(valor, campo) {
   return d;
 }
 
-// Remove chaves undefined (útil no PATCH) e garante que algo foi enviado.
 export function limpar(obj, parcial) {
   const r = Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined));
   if (parcial && Object.keys(r).length === 0) {
@@ -55,5 +53,4 @@ export function limpar(obj, parcial) {
   return r;
 }
 
-// Só valida o campo se for criação (parcial = false) ou se ele veio no corpo.
 export const deveValidar = (parcial, valor) => !parcial || valor !== undefined;

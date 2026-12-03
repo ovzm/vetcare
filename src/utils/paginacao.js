@@ -1,5 +1,3 @@
-// Paginação das listagens: ?pagina=1&limite=20
-// Evita devolver milhares de registros de uma vez (importante para app mobile).
 import AppError from "./AppError.js";
 
 const LIMITE_PADRAO = 20;
@@ -15,7 +13,6 @@ export function lerPaginacao({ pagina, limite } = {}) {
   return { pagina: p, limite: l, skip: (p - 1) * l, take: l };
 }
 
-// Busca a página e o total em uma única transação e monta a resposta padrão.
 export async function paginar(prisma, modelo, { where, include, orderBy }, query) {
   const { pagina, limite, skip, take } = lerPaginacao(query);
   const [dados, total] = await prisma.$transaction([
