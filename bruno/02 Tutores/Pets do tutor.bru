@@ -1,0 +1,15 @@
+meta {
+  name: Pets do tutor
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/tutores/{{tutorId}}/pets
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}

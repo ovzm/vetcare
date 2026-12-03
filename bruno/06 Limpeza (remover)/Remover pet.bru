@@ -1,0 +1,19 @@
+meta {
+  name: Remover pet
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{baseUrl}}/api/pets/{{petId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Só funciona se o pet não tiver consultas. Com consultas, a resposta é 409.
+}

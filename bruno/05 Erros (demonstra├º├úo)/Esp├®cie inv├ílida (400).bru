@@ -1,0 +1,23 @@
+meta {
+  name: Espécie inválida (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/pets
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "Smaug",
+    "especie": "DRAGAO",
+    "tutorId": {{tutorId}}
+  }
+}
+
+assert {
+  res.status: eq 400
+}

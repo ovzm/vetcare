@@ -1,0 +1,97 @@
+// Gera o Prisma Client, usado pela aplicação para consultar o banco.
+generator client {
+  provider = "prisma-client-js"
+}
+
+// PostgreSQL (container Docker ou nuvem: Neon, Supabase, Render...).
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Especie {
+  CACHORRO
+  GATO
+  AVE
+  ROEDOR
+  REPTIL
+  OUTRO
+}
+
+enum Sexo {
+  MACHO
+  FEMEA
+}
+
+enum StatusConsulta {
+  AGENDADA
+  REALIZADA
+  CANCELADA
+}
+
+// Usuários do sistema (veterinários/atendentes), autenticados pelo Firebase.
+// O id é o UID do Firebase; a senha fica só no Firebase.
+model Usuario {
+  id        String     @id @db.VarChar(128)
+  nome      String     @db.VarChar(255)
+  email     String     @unique @db.VarChar(255)
+  criadoEm  DateTime   @default(now()) @map("criado_em")
+  consultas Consulta[] // consultas registradas por este usuário
+
+  @@map("usuarios")
+}
+
+// Tutor (dono) dos animais. Um tutor tem vários pets (1:N).
+model Tutor {
+  id           Int      @id @default(autoincrement())
+  nome         String   @db.VarChar(255)
+  cpf          String   @unique @db.VarChar(11)
+  telefone     String   @db.VarChar(20)
+  email        String?  @db.VarChar(255)
+  endereco     String?  @db.VarChar(255)
+  criadoEm     DateTime @default(now()) @map("criado_em")
+  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+  pets         Pet[]
+
+  @@map("tutores")
+}
+
+// Animal atendido pela clínica. Pertence a um tutor e tem várias consultas (1:N).
+model Pet {
+  id             Int        @id @default(autoincrement())
+  nome           String     @db.VarChar(100)
+  especie        Especie
+  raca           String?    @db.VarChar(100)
+  sexo           Sexo?
+  dataNascimento DateTime?  @map("data_nascimento") @db.Date
+  peso           Decimal?   @db.Decimal(6, 2) // kg
+  tutorId        Int        @map("tutor_id")
+  tutor          Tutor      @relation(fields: [tutorId], references: [id], onDelete: Restrict)
+  consultas      Consulta[]
+  criadoEm       DateTime   @default(now()) @map("criado_em")
+  atualizadoEm   DateTime   @updatedAt @map("atualizado_em")
+
+  @@index([tutorId])
+  @@map("pets")
+}
+
+// Consulta de um pet. Guarda quem registrou (usuário do JWT).
+model Consulta {
+  id           Int            @id @default(autoincrement())
+  dataHora     DateTime       @map("data_hora")
+  motivo       String         @db.VarChar(255)
+  diagnostico  String?        @db.Text
+  tratamento   String?        @db.Text
+  valor        Decimal        @default(0) @db.Decimal(10, 2)
+  status       StatusConsulta @default(AGENDADA)
+  petId        Int            @map("pet_id")
+  pet          Pet            @relation(fields: [petId], references: [id], onDelete: Restrict)
+  usuarioId    String         @map("usuario_id") @db.VarChar(128)
+  usuario      Usuario        @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  criadoEm     DateTime       @default(now()) @map("criado_em")
+  atualizadoEm DateTime       @updatedAt @map("atualizado_em")
+
+  @@index([petId])
+  @@index([dataHora])
+  @@map("consultas")
+}

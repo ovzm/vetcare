@@ -1,0 +1,21 @@
+meta {
+  name: Atualizar telefone (PATCH)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/tutores/{{tutorId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "telefone": "51977776666"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

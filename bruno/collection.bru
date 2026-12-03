@@ -1,0 +1,22 @@
+headers {
+  ApiKey: {{apiKey}}
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # VetCare API
+
+  Ordem: rode as pastas de 00 a 06, nessa ordem. A pasta 06 apaga o que foi criado (consulta → pet → tutor).
+  Na primeira vez use Auth/Registrar; depois disso, Auth/Login (registrar o mesmo e-mail de novo dá 409).
+
+  - O header `ApiKey` vai em todas as requisições (definido aqui na coleção).
+  - O token JWT é salvo sozinho pelo Login/Registrar e usado em todas as rotas protegidas.
+  - Criar tutor, pet e consulta salva o id criado (tutorId, petId, consultaId) para as próximas requisições.
+}

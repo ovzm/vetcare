@@ -1,0 +1,21 @@
+meta {
+  name: Listar tutores
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/tutores?pagina=1&limite=20
+  body: none
+  auth: inherit
+}
+
+params:query {
+  pagina: 1
+  limite: 20
+  ~busca: joao
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Criar tutor
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/tutores
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "João Pereira",
+    "cpf": "{{cpf}}",
+    "telefone": "51999990000",
+    "email": "joao@email.com",
+    "endereco": "Rua das Flores, 100 - Porto Alegre"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  // gera um CPF diferente a cada envio (o CPF é único no banco)
+  bru.setVar("cpf", String(Date.now()).slice(-11).padStart(11, "0"));
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("tutorId", res.body.id);
+  }
+}

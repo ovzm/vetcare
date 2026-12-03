@@ -1,0 +1,23 @@
+meta {
+  name: Registrar atendimento (PATCH)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/consultas/{{consultaId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "status": "REALIZADA",
+    "diagnostico": "Animal saudável",
+    "tratamento": "Próxima dose em 1 ano"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

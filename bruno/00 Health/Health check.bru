@@ -1,0 +1,19 @@
+meta {
+  name: Health check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Pública. Mostra se a API e o banco estão no ar. Veja o header X-API-Version na resposta.
+}

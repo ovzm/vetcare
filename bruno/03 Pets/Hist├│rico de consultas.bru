@@ -1,0 +1,15 @@
+meta {
+  name: Histórico de consultas
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/pets/{{petId}}/consultas
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}

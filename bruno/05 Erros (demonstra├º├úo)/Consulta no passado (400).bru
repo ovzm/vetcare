@@ -1,0 +1,23 @@
+meta {
+  name: Consulta no passado (400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/consultas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "petId": {{petId}},
+    "dataHora": "2020-01-01T10:00:00",
+    "motivo": "Teste"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

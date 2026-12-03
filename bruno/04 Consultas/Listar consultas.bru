@@ -1,0 +1,23 @@
+meta {
+  name: Listar consultas
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/consultas?pagina=1&limite=20
+  body: none
+  auth: inherit
+}
+
+params:query {
+  pagina: 1
+  limite: 20
+  ~status: AGENDADA
+  ~petId: {{petId}}
+  ~data: 2026-12-08
+}
+
+assert {
+  res.status: eq 200
+}

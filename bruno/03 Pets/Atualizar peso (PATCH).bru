@@ -1,0 +1,21 @@
+meta {
+  name: Atualizar peso (PATCH)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/pets/{{petId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "peso": 29.8
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Atualizar tutor (PUT)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/tutores/{{tutorId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "João Pereira da Silva",
+    "cpf": "{{cpf}}",
+    "telefone": "51988887777"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // gera um CPF diferente a cada envio (o CPF é único no banco)
+  bru.setVar("cpf", String(Date.now()).slice(-11).padStart(11, "0"));
+}

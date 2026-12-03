@@ -1,0 +1,15 @@
+meta {
+  name: Pet inexistente (404)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/pets/999999
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}

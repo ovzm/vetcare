@@ -1,0 +1,22 @@
+meta {
+  name: Listar pets
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/pets?pagina=1&limite=20
+  body: none
+  auth: inherit
+}
+
+params:query {
+  pagina: 1
+  limite: 20
+  ~especie: CACHORRO
+  ~tutorId: {{tutorId}}
+}
+
+assert {
+  res.status: eq 200
+}

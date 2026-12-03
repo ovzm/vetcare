@@ -1,0 +1,229 @@
+### VetCare API - testes no VS Code (extensão "REST Client")
+### Clique em "Send Request" acima de cada requisição.
+
+@base = http://localhost:3000
+# a mesma chave do API_KEY no .env:
+@apiKey = troque-por-uma-chave-da-api
+# depois do login/register, copie o "token" da resposta para cá:
+@token = COLE_O_TOKEN_AQUI
+
+### Health check
+GET {{base}}/health
+
+############ AUTENTICAÇÃO (Firebase + JWT) ############
+
+### Registrar usuário (cria no Firebase e no banco)
+POST {{base}}/api/auth/register
+ApiKey: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "Dra. Ana Souza",
+  "email": "ana@vetcare.com",
+  "senha": "123456"
+}
+
+### Login (valida no Firebase e devolve o JWT)
+POST {{base}}/api/auth/login
+ApiKey: {{apiKey}}
+Content-Type: application/json
+
+{
+  "email": "ana@vetcare.com",
+  "senha": "123456"
+}
+
+### Usuário logado
+GET {{base}}/api/auth/me
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Renovar token
+POST {{base}}/api/auth/refresh
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+############ TUTORES ############
+
+### Listar (filtros: ?busca=joao  paginação: ?pagina=1&limite=20)
+GET {{base}}/api/tutores
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Buscar por id (já traz os pets)
+GET {{base}}/api/tutores/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Pets do tutor
+GET {{base}}/api/tutores/1/pets
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Criar
+POST {{base}}/api/tutores
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "João Pereira",
+  "cpf": "123.456.789-01",
+  "telefone": "51999990000",
+  "email": "joao@email.com",
+  "endereco": "Rua das Flores, 100 - Porto Alegre"
+}
+
+### Atualizar tudo (PUT)
+PUT {{base}}/api/tutores/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "João Pereira da Silva",
+  "cpf": "12345678901",
+  "telefone": "51988887777"
+}
+
+### Atualizar parte (PATCH)
+PATCH {{base}}/api/tutores/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "telefone": "51977776666"
+}
+
+### Remover (só funciona se o tutor não tiver pets)
+DELETE {{base}}/api/tutores/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+############ PETS ############
+
+### Listar (filtros: ?busca=rex  ?especie=CACHORRO  ?tutorId=1  paginação: ?pagina=1&limite=20)
+GET {{base}}/api/pets
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Buscar por id
+GET {{base}}/api/pets/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Histórico de consultas do pet
+GET {{base}}/api/pets/1/consultas
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Criar  (especie: CACHORRO, GATO, AVE, ROEDOR, REPTIL, OUTRO | sexo: MACHO, FEMEA)
+POST {{base}}/api/pets
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Rex",
+  "especie": "CACHORRO",
+  "raca": "Labrador",
+  "sexo": "MACHO",
+  "dataNascimento": "2021-03-10",
+  "peso": 28.5,
+  "tutorId": 1
+}
+
+### Atualizar tudo (PUT)
+PUT {{base}}/api/pets/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Rex",
+  "especie": "CACHORRO",
+  "raca": "Labrador",
+  "peso": 30,
+  "tutorId": 1
+}
+
+### Atualizar parte (PATCH)
+PATCH {{base}}/api/pets/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "peso": 29.8
+}
+
+### Remover (só funciona se o pet não tiver consultas)
+DELETE {{base}}/api/pets/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+############ CONSULTAS ############
+
+### Listar (filtros: ?petId=1  ?status=AGENDADA  ?data=2026-12-05  paginação: ?pagina=1&limite=20)
+GET {{base}}/api/consultas
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Buscar por id
+GET {{base}}/api/consultas/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+
+### Agendar (o veterinário responsável é o usuário do token)
+POST {{base}}/api/consultas
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "dataHora": "2026-12-05T14:30:00",
+  "motivo": "Vacina V10",
+  "valor": 120
+}
+
+### Registrar atendimento (PATCH)
+PATCH {{base}}/api/consultas/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "REALIZADA",
+  "diagnostico": "Animal saudável",
+  "tratamento": "Próxima dose em 1 ano"
+}
+
+### Atualizar tudo (PUT)
+PUT {{base}}/api/consultas/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "dataHora": "2026-12-06T10:00:00",
+  "motivo": "Vacina V10 (remarcada)",
+  "valor": 120
+}
+
+### Cancelar
+PATCH {{base}}/api/consultas/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "CANCELADA"
+}
+
+### Remover
+DELETE {{base}}/api/consultas/1
+ApiKey: {{apiKey}}
+Authorization: Bearer {{token}}

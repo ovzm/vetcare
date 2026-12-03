@@ -1,0 +1,15 @@
+meta {
+  name: Buscar pet
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/pets/{{petId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}

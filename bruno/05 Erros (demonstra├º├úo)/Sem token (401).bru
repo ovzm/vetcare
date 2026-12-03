@@ -1,0 +1,15 @@
+meta {
+  name: Sem token (401)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/tutores
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Remarcar (PUT)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/consultas/{{consultaId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "petId": {{petId}},
+    "dataHora": "{{dataConsulta}}",
+    "motivo": "Vacina V10 (remarcada)",
+    "valor": 120
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // data daqui a 7 dias, às 14:30 (consulta agendada não pode ser no passado)
+  const d = new Date(Date.now() + 7 * 864e5);
+  bru.setVar("dataConsulta", d.toISOString().slice(0, 10) + "T14:30:00");
+}

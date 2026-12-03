@@ -1,0 +1,37 @@
+meta {
+  name: Criar pet
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/pets
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "Rex",
+    "especie": "CACHORRO",
+    "raca": "Labrador",
+    "sexo": "MACHO",
+    "dataNascimento": "2021-03-10",
+    "peso": 28.5,
+    "tutorId": {{tutorId}}
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("petId", res.body.id);
+  }
+}
+
+docs {
+  especie: CACHORRO, GATO, AVE, ROEDOR, REPTIL, OUTRO. sexo: MACHO, FEMEA.
+}

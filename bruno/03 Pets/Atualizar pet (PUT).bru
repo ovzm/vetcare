@@ -1,0 +1,25 @@
+meta {
+  name: Atualizar pet (PUT)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/pets/{{petId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "Rex",
+    "especie": "CACHORRO",
+    "raca": "Labrador",
+    "peso": 30,
+    "tutorId": {{tutorId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+}

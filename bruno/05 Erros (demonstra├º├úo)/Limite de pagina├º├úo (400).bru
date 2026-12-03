@@ -1,0 +1,19 @@
+meta {
+  name: Limite de paginação (400)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/tutores?limite=500
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limite: 500
+}
+
+assert {
+  res.status: eq 400
+}

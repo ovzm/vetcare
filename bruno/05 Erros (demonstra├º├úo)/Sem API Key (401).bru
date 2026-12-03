@@ -1,0 +1,19 @@
+meta {
+  name: Sem API Key (401)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/tutores
+  body: none
+  auth: inherit
+}
+
+headers {
+  ApiKey: chave-errada
+}
+
+assert {
+  res.status: eq 401
+}

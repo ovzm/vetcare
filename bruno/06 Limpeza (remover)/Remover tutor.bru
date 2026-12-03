@@ -1,0 +1,19 @@
+meta {
+  name: Remover tutor
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/tutores/{{tutorId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Só funciona se o tutor não tiver pets. Com pets, a resposta é 409.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Remover tutor com pets (409)
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/tutores/{{tutorId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Rode depois de criar um tutor e um pet.
+}
